@@ -111,6 +111,14 @@ class TestScanFile(unittest.TestCase):
         report = scan_file(ROOT / "README.md")
         self.assertIsNone(report.detected)
 
+    def test_license_file_uses_similarity_detection(self):
+        report = scan_file(DATA / "BSD-3-Clause.txt")
+        self.assertEqual(report.detected, "BSD-3-Clause")
+
+    def test_mit_license_file(self):
+        report = scan_file(DATA / "MIT.txt")
+        self.assertEqual(report.detected, "MIT")
+
 
 class TestScanProject(unittest.TestCase):
     def test_demo_project_has_two_conflicts(self):

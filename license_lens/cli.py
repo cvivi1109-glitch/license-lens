@@ -107,6 +107,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_sp.add_argument("path", help="项目目录")
     p_sp.add_argument("--project-license", default=None, help="覆盖项目许可证（默认从 LICENSE 或清单读取）")
     p_sp.add_argument("--linkage", choices=LINKAGE_CHOICES, default=LINKAGE_DYNAMIC, help="链接方式假设")
+    p_sp.add_argument("--all-manifests", action="store_true", help="递归扫描 examples/ 等子目录中的依赖清单")
     return parser
 
 
@@ -235,9 +236,9 @@ def _cmd_scan_file(path: str) -> int:
     if report.detected:
         return 0
     return 1
-def _cmd_scan_project(path: str, project_license: str | None, linkage: str) -> int:
+def _cmd_scan_project(path: str, project_license: str | None, linkage: str, all_manifests: bool = False) -> int:
     try:
-        report = scan_project(path, project_license=project_license, linkage=linkage)
+        report = scan_project(path, project_license=project_license, linkage=linkage, all_manifests=all_manifests)
     except ValueError as exc:
         print(f"❓ {exc}", file=sys.stderr)
         return 3
@@ -304,7 +305,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "scan-file":
         return _cmd_scan_file(args.path)
     if args.command == "scan-project":
-        return _cmd_scan_project(args.path, args.project_license, args.linkage)
+        return _cmd_scan_project(args.path, args.project_license, args.linkage, args.all_manifests)
     if args.command == "scan":
         return _cmd_scan(args.manifest, args.project_license, args.linkage, args.output)
 

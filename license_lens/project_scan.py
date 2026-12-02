@@ -280,7 +280,14 @@ def scan_file(path: str | Path) -> FileReport:
             findings.append(SourceFinding(str(p), offset, "Copyright", m.group(0).strip(), None, "版权声明（权利人需人工核对）"))
             break
 
-    header_license, score, hits = detect_header_license(_comment_text(lines[:MAX_HEADER_LINES]))
+    # 许可证文件用"与原文相似度"识别；源码文件只认注释区的头部声明
+    if LICENSE_FILE_RE.match(p.name):
+        header_license, score, hits = detect_license_text(text)
+    else:
+        header_license, score, hits = detect_header_license(_comment_text(lines[:MAX_HEADER_LINES]))
+        # 文件名不规范（如 MIT.txt）时，再尝试按许可证全文做相似度识别
+        if header_license is None and len(text) >= 200:
+            header_license, score, hits = detect_license_text(text)
     if header_license:
         findings.append(SourceFinding(str(p), 0, "Notice", "许可证声明片段", header_license, f"命中指纹：{hits}"))
     else:
@@ -447,11 +454,17 @@ def _is_ignored(relative: str, patterns: list[str]) -> bool:
     return False
 
 
-def _collect(root: Path) -> tuple[list[Path], list[Path], list[Path]]:
+def _collect(root: Path, include_nested_manifests: bool = False) -> tuple[list[Path], list[Path], list[Path]]:
+    """收集文件。
+
+    * 许可证文件：根目录，或 vendor / third_party / licenses 目录下的；
+    * 依赖清单：默认只扫根目录（--all-manifests 才递归到 examples 等子目录）。
+    """
     license_files: list[Path] = []
     source_files: list[Path] = []
     manifests: list[Path] = []
     ignore = _load_ignore(root)
+    vendor_dirs = {"vendor", "vendors", "third_party", "third-party", "licenses", "licences"}
     count = 0
     for path in sorted(root.rglob("*")):
         if count >= MAX_FILES:
@@ -464,22 +477,29 @@ def _collect(root: Path) -> tuple[list[Path], list[Path], list[Path]]:
             continue
         count += 1
         name = path.name
+        relative = path.relative_to(root)
+        parts = relative.parts
+        depth = len(parts) - 1
         if LICENSE_FILE_RE.match(name):
-            license_files.append(path)
+            in_vendor = any(part.lower() in vendor_dirs for part in parts[:-1])
+            if depth == 0 or in_vendor:
+                license_files.append(path)
         elif name in {"requirements.txt", "package.json", "pyproject.toml", "Cargo.toml", "go.mod", "pom.xml"} or re.match(r"^requirements.*\.txt$", name):
-            manifests.append(path)
+            if depth == 0 or include_nested_manifests:
+                manifests.append(path)
         elif path.suffix.lower() in SOURCE_EXTS:
             source_files.append(path)
     return license_files, source_files, manifests
 
 
-def scan_project(root: str | Path, project_license: str | None = None, linkage: str = LINKAGE_DYNAMIC) -> ProjectReport:
+def scan_project(root: str | Path, project_license: str | None = None, linkage: str = LINKAGE_DYNAMIC,
+                 all_manifests: bool = False) -> ProjectReport:
     """扫描真实项目目录。"""
     base = Path(root)
     if not base.is_dir():
         raise ValueError(f"不是目录：{base}")
 
-    license_files, source_files, manifests = _collect(base)
+    license_files, source_files, manifests = _collect(base, include_nested_manifests=all_manifests)
     warnings: list[str] = []
 
     findings_license: list[LicenseFile] = []

@@ -5,6 +5,11 @@
 
 ## [Unreleased]
 
+### 修复
+- `scan-file` 扫描 LICENSE 文件时改用全文相似度识别（此前误用源码注释识别，导致 Flask 的 LICENSE.txt 显示"未识别"）
+- `scan-project` 默认只扫描根目录依赖清单，避免 `examples/` 子项目污染结果；新增 `--all-manifests`
+- 许可证文件只收集根目录与 `vendor/` / `third_party/` / `licenses/` 下的文件，忽略 `docs/license.rst` 这类文档
+
 ### 计划中
 - 从 `requirements.txt` / `package.json` / `pom.xml` 自动识别依赖，无需手工标注许可证
 - 从 PyPI / npm 元数据自动抓取依赖许可（带离线缓存）
