@@ -1,0 +1,3 @@
+# license-lens 自己的扫描忽略清单
+# 示例项目是"故意包含冲突"的演示 fixture，扫描本仓库时跳过它
+examples/demo-project

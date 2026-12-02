@@ -4,7 +4,7 @@
 > 一条命令回答四个问题：**能不能混用？管什么？能不能商用？不能混怎么改？**
 
 [![CI](https://github.com/cvivi1109-glitch/license-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/cvivi1109-glitch/license-lens/actions)
-![version](https://img.shields.io/badge/version-0.2.0-blue)
+![version](https://img.shields.io/badge/version-0.3.0-blue)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -38,6 +38,9 @@
 | **义务清单** | `obligations` | 可直接勾选的 Markdown 清单 |
 | **依赖清单扫描** | `scan` | 整份 `deps.txt` 的 Markdown 合规报告 |
 | **兼容性矩阵** | `matrix` | 5 种核心许可的完整兼容性表，可直接贴进汇报 PPT |
+| **原文条款** | `citations` | 内置 12 份 SPDX 官方原文 + 23 条精确切片，可逐字核验 |
+| **单文件扫描** | `scan-file` | 识别代码文件里的 SPDX、版权声明与许可证提示 |
+| **项目扫描** | `scan-project` | 扫描真实目录：LICENSE / 源码 / 依赖清单 / 冲突 |
 
 另外：
 
@@ -89,6 +92,9 @@ LGPL-3.0                      弱传染                     有条件       课�
 | `adapt` | 冲突时的改法 | `python -m license_lens adapt LGPL-3.0 MIT --linkage static` |
 | `matrix` | 兼容性总表 | `python -m license_lens matrix` |
 | `scan` | 扫描依赖清单 | `python -m license_lens scan examples/deps.txt` |
+| `scan-file` | 扫描单个代码文件 | `python -m license_lens scan-file src/main.py` |
+| `scan-project` | 扫描整个项目 | `python -m license_lens scan-project .` |
+| `citations` | 查看/校验原文条款 | `python -m license_lens citations GPL-3.0 --verify` |
 
 ### 退出码（可接入 CI）
 
@@ -262,6 +268,48 @@ $ python -m license_lens matrix
 
 > 上表为**默认动态链接**；LGPL 在静态链接下对宽松许可的列会变为 ❌。
 
+### 7. `scan-file` —— 扫描单个代码文件
+
+```bash
+$ python -m license_lens scan-file examples/demo-project/src/vendor/legacy.py
+```
+
+```
+# 单文件许可证扫描
+
+- 文件：`examples/demo-project/src/vendor/legacy.py`
+- 识别结果：**GPL-3.0**
+
+## 证据
+| 行号 | 类型 | 值 | 解析许可 |
+| 1 | SPDX | GPL-3.0-only | GPL-3.0 |
+| 2 | Copyright | Copyright (c) 2020 Legacy Vendor | — |
+```
+
+### 8. `scan-project` —— 扫描整个项目
+
+```bash
+$ python -m license_lens scan-project examples/demo-project
+```
+
+```
+- 项目许可证：**MIT**（来源：LICENSE 文件 LICENSE）
+- 依赖条目：4
+- 冲突：1
+
+## 4. 冲突与风险
+- ❌ **some-gpl-tool**（GPL-3.0，requirements.txt:4）：GPL-3.0 具有强传染性，衍生作品必须同样开源；以 MIT 发布违反了这一义务。
+- ❌ **源码 src\vendor\legacy.py:1** 声明 GPL-3.0：GPL-3.0 具有强传染性，衍生作品必须同样开源；以 MIT 发布违反了这一义务。
+- ⚠️ 1 个依赖的许可证未知，需人工补全（工具不会根据包名猜测）
+
+## 结论
+❌ 发现 2 个许可证冲突，当前组合不能直接对外发布。
+```
+
+退出码：`2`
+
+> 完整的准确性说明见 [docs/法律依据与扫描方法.md](docs/法律依据与扫描方法.md)。
+
 ---
 
 ## 判定依据（法源）
@@ -274,6 +322,14 @@ $ python -m license_lens matrix
 | 第 2 层 | **OSI 认证 / FSF 兼容性列表 / SPDX** | 判断是否开源、与谁兼容 |
 | 第 3 层 | **choosealicense.com 等官方 FAQ** | 选型建议与解释 |
 | 最终解释 | 法院 / 律师 | 工具明确声明"不构成法律意见" |
+
+**原文已内置**：12 份 SPDX 官方原文与 23 条条款切片存放在 `license_lens/data/`，
+每条切片记录原文偏移量与 SHA-256。校验：
+
+```bash
+python -m license_lens citations GPL-3.0 --verify
+# ✅ 完整性校验通过：12 份原文 SHA-256 与 23 条条款偏移全部一致
+```
 
 对"独立进程算不算衍生作品"这类**没有统一判例**的问题，工具一律标注"边界存在争议，需咨询法律意见"，不给假结论。
 
@@ -365,11 +421,11 @@ RULES = (SameLicenseRule(), NonCommercialInboundRule(), PermissiveInboundRule(),
 ## 开发与测试
 
 ```bash
-python -m unittest discover -s tests -v     # 62 个用例，全部无需第三方依赖
+python -m unittest discover -s tests -v     # 83 个用例，全部无需第三方依赖
 ```
 
 ```
-Ran 62 tests in 0.05s
+Ran 83 tests in 0.4s
 
 OK
 ```
@@ -392,7 +448,8 @@ git status && git log --oneline -5
 - **依赖清单需人工标注许可证**：V0.2.0 不会自动从 PyPI/npm 抓取，需要你在清单里写明（V0.3 计划支持）。
 - **链接方式靠使用者声明**：`--linkage` 是使用者给出的假设，工具无法自动判断静态/动态链接。
 - **知识库覆盖 12 种**：核心 5 种 + 扩展 7 种（ISC / MPL-2.0 / AGPL-3.0 / Unlicense / CC-BY-NC-4.0 / PolyForm-Noncommercial-1.0.0 / BUSL-1.1）。
-- **不支持 SPDX 表达式**：`MIT OR Apache-2.0` 这类双许可写法会被判为未识别。
+- **不支持 SPDX 表达式求值**：`MIT OR Apache-2.0` 会记录原始表达式，但不做完整求值。
+- **LICENSE 识别阈值 90%**：相似度低于 90% 时只提示"最接近 X，需人工确认"，不会强行归类（例如 BSD-2 不会被误判成 BSD-3）。
 
 完整变更记录见 [CHANGELOG.md](CHANGELOG.md)，v0.2.0 的发布说明见 [RELEASE_NOTES_v0.2.0.md](RELEASE_NOTES_v0.2.0.md)。
 
@@ -404,6 +461,7 @@ git status && git log --oneline -5
 |------|------|
 | [docs/协议的适用范围与商用指南.md](docs/协议的适用范围与商用指南.md) | **老师反馈的完整回答**：适用范围、适配手段、判定依据、商用模型 |
 | [docs/设计说明.md](docs/设计说明.md) | 问题定义、设计模式、架构与扩展点（汇报用） |
+| [docs/法律依据与扫描方法.md](docs/法律依据与扫描方法.md) | **法条原文来源、SHA-256 校验、扫描方法与准确性边界** |
 | [docs/验收记录.md](docs/验收记录.md) | 所有命令的真实运行输出 |
 | [docs/推送与首个Release指引.md](docs/推送与首个Release指引.md) | 仓库发布流程 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献指南与提交规范 |

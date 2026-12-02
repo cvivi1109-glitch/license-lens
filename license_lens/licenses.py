@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 常紫薇
+
 """开源许可证知识库。
 
 数据来源：课堂幻灯片「常用许可证对比（课堂必记）」+ 各许可证官方原文。
@@ -204,7 +207,7 @@ LICENSE_DB: dict[str, LicenseInfo] = {
         ),
         course_tip="慎选，先懂传染性",
         url="https://choosealicense.com/licenses/gpl-3.0/",
-        aliases=("GPL-3", "GPLv3", "GNU GPL v3", "GPL3", "GNU General Public License v3"),
+        aliases=("GPL-3", "GPLv3", "GNU GPL v3", "GPL3", "GNU General Public License v3", "GPL-3.0-only", "GPL-3.0-or-later", "GPLv3+"),
         covers=(
             "源代码：复制、修改、分发",
             "衍生作品：修改、链接、合并后形成的整体作品",
@@ -248,7 +251,7 @@ LICENSE_DB: dict[str, LicenseInfo] = {
         ),
         course_tip="库作者可考虑",
         url="https://choosealicense.com/licenses/lgpl-3.0/",
-        aliases=("LGPL-3", "LGPLv3", "GNU LGPL v3", "LGPL3"),
+        aliases=("LGPL-3", "LGPLv3", "GNU LGPL v3", "LGPL3", "LGPL-3.0-only", "LGPL-3.0-or-later", "LGPLv3+"),
         covers=(
             "库本身：修改后的库仍须以 LGPL 开源",
             "以库形式被链接的作品（区分动态 / 静态链接）",
@@ -325,6 +328,7 @@ OPTIONAL_LICENSES: dict[str, LicenseInfo] = {
         ),
         course_tip="最严，慎选",
         url="https://choosealicense.com/licenses/agpl-3.0/",
+        aliases=("AGPL-3.0-only", "AGPL-3.0-or-later", "AGPLv3"),
         covers=(
             "源代码与衍生作品",
             "网络服务：通过 HTTP/API 提供服务也触发源码义务",

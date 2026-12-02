@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 常紫薇
+
 """license-lens 核心逻辑。
 
 分层（也是本项目的"架构接口复用"演示点）：
@@ -18,6 +21,7 @@ import re
 from dataclasses import dataclass, replace
 from typing import Protocol
 
+from .clauses import render_clause_summary
 from .licenses import LICENSE_DB, OPTIONAL_LICENSES, LicenseInfo
 
 #: 全部已知许可（课堂必记 5 种 + 可选扩展）
@@ -560,6 +564,7 @@ def render_scope(raw: str) -> str:
     lines += [f"- [ ] {x}" for x in info.obligations]
     lines += ["", "## 判定依据（法源）", ""]
     lines += [f"- {x}" for x in info.basis] or ["- （未登记）"]
+    lines.append(render_clause_summary(info.id))
     lines += [
         "",
         "> 依据来自许可证官方原文与 OSI / FSF / choosealicense 的公开资料，不构成法律意见。",

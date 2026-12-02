@@ -11,6 +11,29 @@
 - HTML 报告输出，含兼容性矩阵图
 - 支持 SPDX 表达式（如 `MIT OR Apache-2.0`）
 
+## [0.3.0] - 2026-12-02
+
+### 新增
+- 内置 12 份 SPDX 官方许可证原文（`license_lens/data/licenses/`）
+- 内置 23 条精确条款切片，记录原文偏移量与 SHA-256（`license_lens/data/clauses.json`）
+- `citations` 命令：查看原文条款；`--verify` 校验全部原文与条款完整性
+- `scan-file`：扫描单个代码文件（SPDX / Copyright / 注释区许可证提示）
+- `scan-project`：扫描真实项目目录（LICENSE / 源码 / 依赖清单 / 冲突）
+- 依赖清单解析：requirements.txt / package.json / pyproject.toml / Cargo.toml / go.mod / pom.xml
+- 源码 SPDX 冲突检测（与项目许可证比对）
+- `.license-lens-ignore` 忽略机制
+- 示例项目 `examples/demo-project`（故意包含 2 个 GPL 冲突）
+- `scripts/build_license_data.py`：可复现的原文下载与条款索引构建
+
+### 修复
+- LGPL / AGPL 原文内嵌 GPL 正文导致的家族误判（改用 5-gram Jaccard 相似度）
+- 扫描器自身代码中的 SPDX 正则与许可特征字符串被误报
+- SPDX `-only` / `-or-later` 写法未被归一化
+
+### 变更
+- LICENSE 识别改为与内置原文做相似度比对，阈值 90%，低置信度只提示"最接近"
+- 测试从 62 个增加到 83 个
+
 ## [0.2.0] - 2026-11-11
 
 ### 新增
@@ -41,6 +64,7 @@
 - GitHub Actions CI（Python 3.10 / 3.11 / 3.12）
 - 贡献指南、Issue 模板、PR 模板
 
-[Unreleased]: https://github.com/cvivi1109-glitch/license-lens/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/cvivi1109-glitch/license-lens/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/cvivi1109-glitch/license-lens/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/cvivi1109-glitch/license-lens/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/cvivi1109-glitch/license-lens/releases/tag/v0.1.0

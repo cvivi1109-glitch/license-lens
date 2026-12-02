@@ -1,0 +1,5 @@
+# 演示项目依赖清单（# 后面是许可证声明）
+requests==2.32.3        # Apache-2.0
+flask==3.0.3            # BSD-3-Clause
+some-gpl-tool==1.0.0    # GPL-3.0
+numpy==2.1.2

@@ -1,0 +1,89 @@
+{
+  "generated_from": "SPDX license-list-data",
+  "sources": {
+    "MIT": {
+      "spdx_id": "MIT",
+      "file": "license_lens/data/licenses/MIT.txt",
+      "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt",
+      "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+      "bytes": 1078
+    },
+    "Apache-2.0": {
+      "spdx_id": "Apache-2.0",
+      "file": "license_lens/data/licenses/Apache-2.0.txt",
+      "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/Apache-2.0.txt",
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
+      "bytes": 10280
+    },
+    "BSD-3-Clause": {
+      "spdx_id": "BSD-3-Clause",
+      "file": "license_lens/data/licenses/BSD-3-Clause.txt",
+      "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/BSD-3-Clause.txt",
+      "sha256": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d",
+      "bytes": 1460
+    },
+    "GPL-3.0": {
+      "spdx_id": "GPL-3.0-only",
+      "file": "license_lens/data/licenses/GPL-3.0-only.txt",
+      "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/GPL-3.0-only.txt",
+      "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+      "bytes": 34674
+    },
+    "LGPL-3.0": {
+      "spdx_id": "LGPL-3.0-only",
+      "file": "license_lens/data/licenses/LGPL-3.0-only.txt",
+      "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/LGPL-3.0-only.txt",
+      "sha256": "996af0513df21f7496288951c41428a03c174e9e4a9d63665c57d670f845ccb1",
+      "bytes": 42098
+    },
+    "AGPL-3.0": {
+      "spdx_id": "AGPL-3.0-only",
+      "file": "license_lens/data/licenses/AGPL-3.0-only.txt",
+      "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/AGPL-3.0-only.txt",
+      "sha256": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
+      "bytes": 34020
+    },
+    "MPL-2.0": {
+      "spdx_id": "MPL-2.0",
+      "file": "license_lens/data/licenses/MPL-2.0.txt",
+      "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/MPL-2.0.txt",
+      "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+      "bytes": 16727
+    },
+    "ISC": {
+      "spdx_id": "ISC",
+      "file": "license_lens/data/licenses/ISC.txt",
+      "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/ISC.txt",
+      "sha256": "521c6f0ed8e64736684f89843d16a4df6b4b7449acbcfc6ca6630a3037ca8c53",
+      "bytes": 737
+    },
+    "Unlicense": {
+      "spdx_id": "Unlicense",
+      "file": "license_lens/data/licenses/Unlicense.txt",
+      "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/Unlicense.txt",
+      "sha256": "0bdebfeda07d45dada625ae1317c6f833186e798b171d0db640bcf32e92a8240",
+      "bytes": 1211
+    },
+    "CC-BY-NC-4.0": {
+      "spdx_id": "CC-BY-NC-4.0",
+      "file": "license_lens/data/licenses/CC-BY-NC-4.0.txt",
+      "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/CC-BY-NC-4.0.txt",
+      "sha256": "cc97a2c4ff7723a1f25179dc7c18f676fa84191bbb36ea7d0061acaf3c102559",
+      "bytes": 17649
+    },
+    "PolyForm-Noncommercial-1.0.0": {
+      "spdx_id": "PolyForm-Noncommercial-1.0.0",
+      "file": "license_lens/data/licenses/PolyForm-Noncommercial-1.0.0.txt",
+      "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/PolyForm-Noncommercial-1.0.0.txt",
+      "sha256": "ffcca38841adb694b6f380647e15f17c446a4d1656fed51a1e2041d064c94cc8",
+      "bytes": 4563
+    },
+    "BUSL-1.1": {
+      "spdx_id": "BUSL-1.1",
+      "file": "license_lens/data/licenses/BUSL-1.1.txt",
+      "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/BUSL-1.1.txt",
+      "sha256": "d90560217049db1d6020ec7cf482da4198bfa372dffd22270ba08fd8088cd93b",
+      "bytes": 3424
+    }
+  }
+}
