@@ -107,9 +107,9 @@ Flask 的 `pyproject.toml` 只写了依赖名，没有写每个依赖的许可�
 
 ```
 ## 4. 冲突与风险
-- ❌ **some-gpl-tool**（GPL-3.0，requirements.txt:4）：GPL-3.0 具有强传染性，
+- ❌some-gpl-tool（GPL-3.0，requirements.txt:4）：GPL-3.0 具有强传染性，
   衍生作品必须同样开源；以 MIT 发布违反了这一义务。
-- ❌ **源码 src\vendor\legacy.py:1** 声明 GPL-3.0：GPL-3.0 具有强传染性，
+- ❌源码 src\vendor\legacy.py:1 声明 GPL-3.0：GPL-3.0 具有强传染性，
   衍生作品必须同样开源；以 MIT 发布违反了这一义务。
 
 ## 结论
@@ -127,7 +127,7 @@ python -m license_lens scan-file "D:\path\to\file.py"
 
 - 文件：`D:\path\to\file.py`
 - 大小：263 字节 ｜ 行数：9
-- 识别结果：**GPL-3.0**
+- 识别结果：GPL-3.0
 
 ## 证据
 
@@ -180,7 +180,7 @@ python -m license_lens citations GPL-3.0 --verify
 
 ## LICENSE 文件是怎么识别的
 
-不是关键词匹配，而是把文件和内置原文做 5-gram Jaccard 相似度比对：
+不是关键词匹配，而是把文件和内置原文做 5-gram Jaccard杰卡德 相似度比对：
 
 1. 文本转小写，压缩空白，只保留字母和数字。
 2. 每连续 5 个词切一片，得到两个集合。
